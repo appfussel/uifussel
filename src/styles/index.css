@@ -1,0 +1,11 @@
+@import "./catppuccin.css";
+@import "./base.css";
+@import "./components.css";
+@import "./menus.css";
+@import "./dialogs.css";
+@import "./settings.css";
+@import "./panels.css";
+@import "./split.css";
+@import "./console.css";
+@import "./shell.css";
+@import "./about.css";

@@ -1,0 +1,14 @@
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  min-height: 34px;
+}
+
+.panel-header .path {
+  font-family: var(--mono);
+  font-size: 12px;
+}

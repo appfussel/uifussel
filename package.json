@@ -1,0 +1,38 @@
+{
+  "name": "uifussel",
+  "version": "1.0.0",
+  "description": "The look and the window frame shared by the appfussel desktop apps",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src",
+    "scripts"
+  ],
+  "exports": {
+    "./components/*.svelte": {
+      "types": "./src/components/*.svelte",
+      "svelte": "./src/components/*.svelte",
+      "default": "./src/components/*.svelte"
+    },
+    "./lib/*": "./src/lib/*.ts",
+    "./styles/*": "./src/styles/*"
+  },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "peerDependencies": {
+    "@lucide/svelte": "^1.87.0",
+    "@tauri-apps/api": "^2",
+    "svelte": "^5.60.2"
+  },
+  "devDependencies": {
+    "@lucide/svelte": "^1.87.0",
+    "@tauri-apps/api": "^2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "~6.0.3"
+  }
+}

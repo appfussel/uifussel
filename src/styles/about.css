@@ -1,0 +1,131 @@
+/* The Info page */
+.about-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 4px 4px;
+}
+
+.about-logo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+}
+
+.about-title h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.about-title p {
+  margin: 0;
+  color: var(--fg-2);
+  line-height: 1.4;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+}
+
+.about-links button.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.about-credit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.about-license {
+  padding: 1px 7px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-3);
+  color: var(--fg-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+button.about-license:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+button.about-license.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.about-license span {
+  margin-left: 3px;
+  opacity: 0.7;
+}
+
+.about-license-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.about-license-text {
+  max-height: 360px;
+  margin: 0 16px 14px;
+  padding: 12px;
+  overflow: auto;
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.about-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 8px;
+}
+
+.about-filter .search-box {
+  flex: 1;
+}
+
+.about-packages {
+  max-height: 420px;
+  overflow: auto;
+  padding: 0 8px 10px;
+}
+
+.about-package {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 180px) 24px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+}
+
+.about-package:hover {
+  background: var(--hover);
+}
+
+.about-package .about-license {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.about-package-source {
+  color: var(--fg-3);
+  font-size: 11px;
+}
+
+.about-none {
+  padding: 8px;
+}

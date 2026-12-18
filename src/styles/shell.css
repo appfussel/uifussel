@@ -1,0 +1,483 @@
+/* The window: title bar, tabs, icon bars and status bar around the app's pages */
+.app-window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--window-radius);
+  background: var(--bg);
+}
+
+/* A maximized window needs no edge of its own */
+.maximized .app-window {
+  border: none;
+}
+
+/* Our own title bar: the window has no system frame, so everything but its buttons drags it */
+.title-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-left: 12px;
+  background: var(--ctp-crust);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.title-bar-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.title-bar-logo {
+  width: 18px;
+  height: 18px;
+}
+
+.title-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.title-bar-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-color: transparent;
+  background: none;
+  color: var(--fg-2);
+  font-size: 12px;
+}
+
+.title-bar-actions button:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.title-bar-actions button.active {
+  background: var(--bg-2);
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px 0 2px;
+  /* Above the backdrop of dialogs, so the window can always be minimized, maximized or closed. */
+  position: relative;
+  z-index: 11;
+}
+
+.window-controls button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--fg-2);
+}
+
+.window-controls button:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.window-controls .window-close:hover {
+  background: var(--danger);
+  color: var(--ctp-crust);
+}
+
+/* The open projects as separate rounded buttons, like a browser's tabs */
+.tab-row {
+  display: flex;
+  flex: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--ctp-crust);
+  border-bottom: 1px solid var(--border);
+}
+
+.window-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.window-tab {
+  position: relative;
+  display: flex;
+  flex: 0 1 220px;
+  align-items: center;
+  gap: 8px;
+  min-width: 72px;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  /* See-through, but with an edge: a tab stays a button even when not shown, in dark flavors too */
+  border: 1px solid color-mix(in srgb, var(--ctp-surface1) 60%, transparent);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--ctp-surface0) 45%, transparent);
+  color: var(--fg-2);
+  font-size: 12px;
+  cursor: default;
+  user-select: none;
+}
+
+.window-tab.icon-only {
+  flex: none;
+  min-width: 0;
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.window-tab:hover {
+  background-color: var(--hover);
+  color: var(--fg);
+}
+
+.window-tab.active,
+.window-tab.dragging {
+  background-color: var(--ctp-surface0);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  color: var(--fg);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 1px 4px var(--shadow);
+}
+
+.window-tab.dragging {
+  z-index: 1;
+}
+
+.window-tab-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--fg-2);
+}
+
+.window-tab-name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.window-tab-detail {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--fg-3);
+  font-size: 11px;
+}
+
+.window-tab-close {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--fg-3);
+  flex: none;
+  visibility: hidden;
+}
+
+.window-tab:hover .window-tab-close,
+.window-tab.active .window-tab-close {
+  visibility: visible;
+}
+
+.window-tab-close:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.window-tab-add {
+  align-self: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: 2px;
+  border-radius: 8px;
+}
+
+/* What the tabs show */
+.app-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-body > .split-pane {
+  flex: 1;
+}
+
+.app-pages {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.window-page {
+  flex: 1;
+  min-height: 0;
+}
+
+.window-page[hidden] {
+  display: none;
+}
+
+/* A page that covers all tabs, like the settings */
+.settings-window {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-window-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 16px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-window-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* A page with icon bars at its sides and the view between them */
+.with-bars {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.with-bars > .bars-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* How wide the icon bars are: wide enough for the badges at the icons' corner, wider with the names under them */
+:root {
+  --activity-width: 48px;
+}
+
+:root.bar-labels {
+  --activity-width: 68px;
+}
+
+.activity-bar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: var(--activity-width);
+  padding: 6px 0;
+  background: var(--bg-2);
+}
+
+.activity-bar.activity-left {
+  border-right: 1px solid var(--border);
+}
+
+.activity-bar.activity-right {
+  border-left: 1px solid var(--border);
+}
+
+.activity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: calc(var(--activity-width) - 10px);
+  min-height: 30px;
+  padding: 6px 2px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--fg-2);
+}
+
+.activity-item:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+/* Latte's grey is too light for icons on its light background, all the more under a project's color */
+:root[data-theme="latte"] .activity-item:not(.active) {
+  color: var(--fg);
+}
+
+.activity-item.active,
+.activity-item.active:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.activity-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.activity-label {
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.activity-badge {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--ctp-surface1);
+  color: var(--fg);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bg-2);
+  pointer-events: none;
+}
+
+.activity-badge.colored {
+  background: var(--badge-color);
+  color: var(--ctp-crust);
+}
+
+.activity-badge.muted {
+  color: var(--fg-2);
+}
+
+/* The bar at the bottom: the console button, then what the app adds */
+.status-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 0 6px;
+  background: var(--ctp-crust);
+  border-top: 1px solid var(--border);
+  color: var(--fg-2);
+  font-size: 12px;
+  user-select: none;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--fg-2);
+  font-size: 12px;
+}
+
+.status-item:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.status-item.active {
+  background: var(--bg-3);
+  color: var(--fg);
+}
+
+span.status-item {
+  cursor: default;
+}
+
+/* How strong a project's color shows */
+:root {
+  --tint-tab-idle: 14%;
+  --tint-tab: 38%;
+  --tint-page: 40%;
+}
+
+/* A project with its own color tints its tab, from the left; only lightly while it is not shown */
+.window-tab.tinted {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--project-color) var(--tint-tab-idle), transparent), transparent 60%);
+}
+
+.window-tab.tinted.icon-only:not(.active) {
+  background-image: none;
+}
+
+.window-tab.tinted.active {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--project-color) var(--tint-tab), transparent), transparent 80%);
+}
+
+/* A page in its project's color: the page draws one circle around its top left corner, and the toolbar and
+   the left icon bar let it through, so it fades out over both as one piece. Everything else covers it. */
+.project-tinted {
+  --tint: color-mix(in srgb, var(--project-color) var(--tint-page), transparent);
+  --tint-radius: 560px;
+  background:
+    radial-gradient(circle var(--tint-radius) at 0 0, var(--tint), transparent),
+    var(--bg-2);
+}
+
+.project-tinted > .toolbar,
+.project-tinted > .with-bars > .activity-left {
+  background: transparent;
+}
+
+.project-tinted > .with-bars > .bars-content {
+  background: var(--bg);
+}
+
+/* The toolbar's bottom line stops where the left icon bar begins: bar and toolbar are one corner.
+   Drawn as a background, not a border, so nothing sits between the two. */
+*:has(> .with-bars) > .toolbar {
+  --toolbar-line: linear-gradient(var(--border), var(--border)) calc(var(--activity-width) - 1px) 100% /
+    calc(100% - var(--activity-width) + 1px) 1px no-repeat;
+  border-bottom: none;
+  background: var(--toolbar-line), var(--bg-2);
+}
+
+*:has(> .with-bars).project-tinted > .toolbar {
+  background: var(--toolbar-line);
+}
